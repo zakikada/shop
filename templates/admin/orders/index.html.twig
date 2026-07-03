@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AdminOrders{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-4">AdminOrders</h2>
+
+{% for order in orders %}
+    <div class="card border-0 shadow-sm mb-3 p-3">
+        <h5 class="fw-bold mb-1">Commande #{{ order.id }}</h5>
+        <p class="mb-1">Total : <strong>{{ order.total|number_format(2, '.') }} DH</strong></p>
+        <p class="mb-1">
+            Statut :
+            {% set statusColor = {
+                'PENDING': 'warning',
+                'CONFIRMED': 'success',
+                'CANCELLED': 'danger'
+            } %}
+            <strong class="text-{{ statusColor[order.status] ?? 'secondary' }}">{{ order.status }}</strong>
+        </p>
+        <small class="text-muted mb-3 d-block">{{ order.createdAt|date('d/m/Y, H:i:s') }}</small>
+
+        {% if order.status == 'PENDING' %}
+            <div class="d-flex gap-2">
+                <form method="post" action="{{ path('admin_order_confirm', {id: order.id}) }}" class="flex-fill">
+                    <button class="btn btn-success w-100">Confirmer</button>
+                </form>
+                <form method="post" action="{{ path('admin_order_cancel', {id: order.id}) }}" class="flex-fill">
+                    <button class="btn btn-danger w-100">Annuler</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+{% endfor %}
+{% endblock %}

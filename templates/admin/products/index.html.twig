@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Produits{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Administration</h2>
+    <a href="{{ path('admin_product_new') }}" class="btn btn-shop rounded-circle" style="width:48px;height:48px;">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+</div>
+
+<h5 class="fw-bold mb-1">Gestion des produits</h5>
+<p class="text-muted">{{ products|length }} produits</p>
+
+{% for product in products %}
+    <div class="card border-0 shadow-sm mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h6 class="fw-bold mb-1">
+                    {{ product.name|length > 40 ? product.name|slice(0, 40) ~ '...' : product.name }}
+                    {% if product.stock == 0 %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger ms-1">Rupture</span>
+                    {% endif %}
+                </h6>
+                <p class="text-muted small mb-1">{{ product.description|slice(0, 60) }}...</p>
+                <span class="fw-bold text-primary">{{ product.price|number_format(2, '.') }} DH</span>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ path('admin_product_edit', {id: product.id}) }}" class="btn btn-outline-primary btn-sm rounded-circle">
+                    <i class="fa-solid fa-pen"></i>
+                </a>
+                <form method="post" action="{{ path('admin_product_delete', {id: product.id}) }}"
+                      onsubmit="return confirm('Supprimer ce produit ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+{% endblock %}

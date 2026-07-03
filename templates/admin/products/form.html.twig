@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editMode ? 'Modifier' : 'Ajouter' }} un produit{% endblock %}
+
+{% block body %}
+<a href="{{ path('admin_products') }}" class="text-decoration-none mb-3 d-inline-block">
+    <i class="fa-solid fa-arrow-left"></i> Retour
+</a>
+
+<h2 class="fw-bold mb-4">{{ editMode ? 'Modifier le produit' : 'Ajouter un produit' }}</h2>
+
+<div class="card border-0 shadow-sm p-4" style="max-width: 600px;">
+    {{ form_start(form) }}
+        <div class="mb-3">
+            {{ form_label(form.name, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.name) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.description, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+            {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.description) }}
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                {{ form_label(form.price, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.price, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.price) }}
+            </div>
+            <div class="col-6 mb-3">
+                {{ form_label(form.stock, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.stock, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.stock) }}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.category, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+            {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.category) }}
+        </div>
+
+        <div class="mb-4">
+            {{ form_label(form.imageFile, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+            {% if editMode and product.image %}
+                <div class="mb-2">
+                    <img src="{{ asset('uploads/products/' ~ product.image) }}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;">
+                </div>
+            {% endif %}
+            {{ form_widget(form.imageFile, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.imageFile) }}
+        </div>
+
+        <button type="submit" class="btn btn-shop btn-lg w-100">
+            {{ editMode ? 'Enregistrer les modifications' : 'Créer le produit' }}
+        </button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

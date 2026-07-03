@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard - ShopAddiction{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-1">👑 Admin Dashboard</h2>
+<p class="text-muted mb-4">Gestion complète de la plateforme</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <i class="fa-solid fa-box fa-2x mb-2" style="color: var(--sa-primary);"></i>
+            <h3 class="fw-bold mb-0">{{ productCount }}</h3>
+            <span class="text-muted">Produits</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <i class="fa-solid fa-receipt fa-2x mb-2 text-success"></i>
+            <h3 class="fw-bold mb-0">{{ orderCount }}</h3>
+            <span class="text-muted">Commandes</span>
+        </div>
+    </div>
+</div>
+
+<h5 class="fw-bold mb-3">Actions rapides</h5>
+<div class="d-grid gap-3">
+    <a href="{{ path('admin_products') }}" class="btn btn-lg text-start p-3 text-white" style="background: var(--sa-primary); border-radius:14px;">
+        <i class="fa-solid fa-box me-2"></i> <strong>Produits</strong><br>
+        <small class="fw-normal">Ajouter, modifier ou supprimer</small>
+    </a>
+    <a href="{{ path('admin_orders') }}" class="btn btn-lg text-start p-3 text-white" style="background:#28a745; border-radius:14px;">
+        <i class="fa-solid fa-file-invoice me-2"></i> <strong>Commandes</strong><br>
+        <small class="fw-normal">Valider et suivre les commandes</small>
+    </a>
+    <a href="#" class="btn btn-lg text-start p-3 text-white" style="background:#0d6efd; border-radius:14px;">
+        <i class="fa-solid fa-users me-2"></i> <strong>Utilisateurs</strong><br>
+        <small class="fw-normal">Gérer les comptes clients</small>
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ShopAddiction - Accueil{% endblock %}
+
+{% block body %}
+
+    {# ---- Bandeau Promo ---- #}
+    <div class="p-5 mb-4 text-white position-relative overflow-hidden"
+         style="background: linear-gradient(135deg, #FF6B6B, #FF8E8E); border-radius: 20px;">
+        <h2 class="fw-bold mb-1">Promo</h2>
+        <p class="mb-0">Profitez de nos offres exclusives</p>
+        <i class="fa-solid fa-bolt position-absolute" style="right: 30px; top: 30px; font-size: 4rem; opacity: 0.25;"></i>
+    </div>
+
+    {# ---- Catégories ---- #}
+    <h4 class="fw-bold mb-3">Catégories</h4>
+    <div class="d-flex gap-4 mb-4 overflow-auto pb-2">
+        <a href="{{ path('app_home') }}" class="text-center text-decoration-none">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-2"
+                 style="width:64px;height:64px;border-radius:50%;
+                        background: {{ currentCategory is null ? 'var(--sa-primary)' : '#FFECEC' }};">
+                <i class="fa-solid fa-border-all" style="color: {{ currentCategory is null ? 'white' : 'var(--sa-primary)' }};"></i>
+            </div>
+            <span class="fw-semibold small {{ currentCategory is null ? 'text-danger' : 'text-dark' }}">Tout</span>
+        </a>
+
+        {% for category in categories %}
+            <a href="{{ path('app_home', {category: category.id}) }}" class="text-center text-decoration-none">
+                <div class="d-flex align-items-center justify-content-center mx-auto mb-2"
+                     style="width:64px;height:64px;border-radius:50%;
+                            background: {{ currentCategory == category.id ? 'var(--sa-primary)' : '#FFECEC' }};">
+                    <i class="fa-solid fa-{{ category.icon ?? 'tag' }}"
+                       style="color: {{ currentCategory == category.id ? 'white' : 'var(--sa-primary)' }};"></i>
+                </div>
+                <span class="fw-semibold small {{ currentCategory == category.id ? 'text-danger' : 'text-dark' }}">
+                    {{ category.name }}
+                </span>
+            </a>
+        {% endfor %}
+    </div>
+
+    {# ---- Grille produits ---- #}
+    <div class="row g-3">
+        {% for product in products %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card card-product h-100">
+                    <a href="{{ path('app_product_show', {id: product.id}) }}" class="text-decoration-none text-dark">
+                        <div class="position-relative">
+                            <img src="{{ product.image ? asset('uploads/products/' ~ product.image) : 'https://via.placeholder.com/300x300?text=No+Image' }}"
+                                 class="card-img-top" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0;" alt="{{ product.name }}">
+                            <button class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            {% if product.stock == 0 %}
+                                <span class="badge bg-secondary position-absolute bottom-0 start-0 m-2">Rupture</span>
+                            {% endif %}
+                        </div>
+                        <div class="card-body p-2">
+                            <p class="mb-1 small fw-semibold" style="height:2.5em;overflow:hidden;">{{ product.name }}</p>
+                        </div>
+                    </a>
+                    <div class="card-body pt-0 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-primary">{{ product.price|number_format(2, '.') }} DH</span>
+                        <form method="post" action="{{ path('app_cart_add', {id: product.id}) }}">
+                            <button type="submit" class="btn btn-shop btn-sm rounded-circle"
+                                    {{ product.stock == 0 ? 'disabled' : '' }}>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-muted text-center py-5">Aucun produit disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte - ShopAddiction{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:64px;height:64px;background:#FFECEC;border-radius:16px;">
+                    <i class="fa-solid fa-user-plus fa-lg" style="color: var(--sa-primary);"></i>
+                </div>
+                <h2 class="fw-bold">Rejoignez ShopAddiction</h2>
+                <p class="text-muted">Créez votre compte pour commencer à shopper</p>
+            </div>
+
+            {{ form_start(registrationForm) }}
+                <div class="mb-3">
+                    {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'exemple@email.com'}}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.plainPassword, 'Mot de passe', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'Minimum 6 caractères'}}) }}
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(registrationForm.agreeTerms, "J'accepte les conditions d'utilisation", {'label_attr': {'class': 'form-check-label'}}) }}
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+
+                <button class="btn btn-shop btn-lg w-100" type="submit">Créer mon compte</button>
+            {{ form_end(registrationForm) }}
+
+            <p class="text-center mt-4 mb-0">
+                Vous avez déjà un compte ?
+                <a href="{{ path('app_login') }}" class="text-decoration-none fw-bold" style="color: var(--sa-primary);">Se connecter</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

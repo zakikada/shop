@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact / Assistance - ShopAddiction{% endblock %}
+
+{% block body %}
+<h4 class="fw-bold mb-4">💬 Contact / Assistance</h4>
+
+<div class="card border-0 shadow-sm p-3" style="max-width: 500px;">
+    <div id="chatBox" class="mb-3" style="max-height: 350px; overflow-y: auto;">
+        <div class="bg-light rounded-4 p-3 mb-2 d-inline-block">
+            👋 Bonjour ! Comment puis-je vous aider ?
+        </div>
+    </div>
+
+    <form id="chatForm" class="d-flex gap-2">
+        <input type="text" id="chatInput" class="form-control" placeholder="Tapez votre message..." autocomplete="off">
+        <button class="btn btn-shop" type="submit">Envoyer</button>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    const chatBox = document.getElementById('chatBox');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+
+    const autoReplies = [
+        "Merci pour votre message, un conseiller va vous répondre rapidement.",
+        "Je note votre demande, pouvez-vous préciser le numéro de votre commande ?",
+        "Notre équipe traite les demandes du lundi au samedi, 9h-18h.",
+    ];
+
+    chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const message = chatInput.value.trim();
+        if (!message) {
+            return;
+        }
+
+        appendMessage(message, 'user');
+        chatInput.value = '';
+
+        setTimeout(() => {
+            const reply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+            appendMessage(reply, 'bot');
+        }, 600);
+    });
+
+    function appendMessage(text, sender) {
+        const wrapper = document.createElement('div');
+        wrapper.className = sender === 'user'
+            ? 'text-end mb-2'
+            : 'text-start mb-2';
+
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+            ? 'bg-danger text-white rounded-4 p-3 d-inline-block'
+            : 'bg-light rounded-4 p-3 d-inline-block';
+        bubble.textContent = text;
+
+        wrapper.appendChild(bubble);
+        chatBox.appendChild(wrapper);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+</script>
+{% endblock %}

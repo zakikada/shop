@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Commandes - ShopAddiction{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-4">Mes Commandes</h2>
+
+<div class="d-flex gap-2 mb-4 overflow-auto pb-2">
+    <a href="{{ path('app_orders') }}"
+       class="btn btn-sm rounded-pill px-3 {{ currentStatus is null ? 'btn-shop' : 'btn-outline-secondary' }}">
+        Toutes
+    </a>
+    <a href="{{ path('app_orders', {status: 'PENDING'}) }}"
+       class="btn btn-sm rounded-pill px-3 {{ currentStatus == 'PENDING' ? 'btn-shop' : 'btn-outline-secondary' }}">
+        En attente
+    </a>
+    <a href="{{ path('app_orders', {status: 'CONFIRMED'}) }}"
+       class="btn btn-sm rounded-pill px-3 {{ currentStatus == 'CONFIRMED' ? 'btn-shop' : 'btn-outline-secondary' }}">
+        Confirmées
+    </a>
+    <a href="{{ path('app_orders', {status: 'CANCELLED'}) }}"
+       class="btn btn-sm rounded-pill px-3 {{ currentStatus == 'CANCELLED' ? 'btn-shop' : 'btn-outline-secondary' }}">
+        Annulées
+    </a>
+</div>
+
+{% if orders is empty %}
+    <p class="text-muted text-center py-5">Aucune commande dans cette catégorie.</p>
+{% else %}
+    {% for order in orders %}
+        <div class="card border-0 shadow-sm mb-3 p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                    <h5 class="fw-bold mb-1">Commande #{{ order.id }}</h5>
+                    {% set statusMap = {
+                        'PENDING': {'label': 'En attente', 'class': 'warning'},
+                        'CONFIRMED': {'label': 'Confirmée', 'class': 'primary'},
+                        'CANCELLED': {'label': 'Annulée', 'class': 'danger'}
+                    } %}
+                    {% set st = statusMap[order.status] ?? {'label': order.status, 'class': 'secondary'} %}
+                    <span class="badge bg-{{ st.class }}-subtle text-{{ st.class }} border border-{{ st.class }}">
+                        {{ st.label }}
+                    </span>
+                </div>
+                <div class="text-end">
+                    <span class="fw-bold text-primary">{{ order.createdAt|date('d M') }}</span><br>
+                    <small class="text-muted">{{ order.createdAt|date('Y') }}</small>
+                </div>
+            </div>
+
+            <p class="text-muted mb-2">
+                {% for item in order.items %}
+                    {{ item.product.name }} ({{ item.quantity }}x){{ not loop.last ? ', ' : '' }}
+                {% endfor %}
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold fs-5">{{ order.total|number_format(2, '.') }} DH</span>
+                <a href="{{ path('app_order_show', {id: order.id}) }}" class="btn btn-outline-primary btn-sm">
+                    Voir les détails <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
+{% endblock %}
