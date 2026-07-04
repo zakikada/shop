@@ -33,10 +33,13 @@
                 <div>
                     <h5 class="fw-bold mb-1">Commande #{{ order.id }}</h5>
                     {% set statusMap = {
-                        'PENDING': {'label': 'En attente', 'class': 'warning'},
-                        'CONFIRMED': {'label': 'Confirmée', 'class': 'primary'},
-                        'CANCELLED': {'label': 'Annulée', 'class': 'danger'}
-                    } %}
+    'PENDING': {'label': 'En attente', 'class': 'warning'},
+    'CONFIRMED': {'label': 'Confirmée', 'class': 'primary'},
+    'PREPARING': {'label': 'En préparation', 'class': 'info'},
+    'SHIPPED': {'label': 'Expédiée', 'class': 'secondary'},
+    'DELIVERED': {'label': 'Livrée', 'class': 'success'},
+    'CANCELLED': {'label': 'Annulée', 'class': 'danger'}
+} %} 
                     {% set st = statusMap[order.status] ?? {'label': order.status, 'class': 'secondary'} %}
                     <span class="badge bg-{{ st.class }}-subtle text-{{ st.class }} border border-{{ st.class }}">
                         {{ st.label }}

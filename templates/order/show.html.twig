@@ -8,7 +8,17 @@
 </a>
 
 <h2 class="fw-bold mb-4">Commande #{{ order.id }}</h2>
+<div class="card border-0 shadow-sm p-3 mb-4">
+    <h6 class="fw-bold mb-2">Livraison</h6>
+    <p class="mb-1"><i class="fa-solid fa-user"></i> {{ order.fullName }} — {{ order.phone }}</p>
+    <p class="mb-1"><i class="fa-solid fa-location-dot"></i> {{ order.address }}, {{ order.city }}</p>
+    <p class="mb-0"><i class="fa-solid fa-credit-card"></i> {{ order.paymentMethod == 'COD' ? 'Paiement à la livraison' : 'Carte bancaire' }}</p>
 
+    {% if order.trackingNumber %}
+        <hr>
+        <p class="mb-0"><i class="fa-solid fa-truck"></i> Transporteur : <strong>{{ order.carrier }}</strong> — N° de suivi : <strong>{{ order.trackingNumber }}</strong></p>
+    {% endif %}
+</div>
 <h5 class="fw-semibold mb-3">Articles commandés</h5>
 {% for item in order.items %}
     <div class="card border-0 shadow-sm mb-2 p-2">

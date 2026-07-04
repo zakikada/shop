@@ -1,20 +1,187 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CheckoutController!{% endblock %}
+{% block title %}Validation de commande - ShopAddiction{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<h2 class="fw-bold mb-4">Finaliser ma commande</h2>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+<form method="post" action="{{ path('app_checkout_submit') }}">
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm p-4 mb-3">
+                <h5 class="fw-bold mb-3">Informations de livraison</h5>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Lenovo/Documents/shopaddiction/src/Controller/CheckoutController.php</code></li>
-        <li>Your template at <code>C:/Users/Lenovo/Documents/shopaddiction/templates/checkout/index.html.twig</code></li>
-    </ul>
-</div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nom complet</label>
+                    <input type="text" name="fullName" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Téléphone</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="06XXXXXXXX" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Adresse</label>
+                    <input type="text" name="address" class="form-control" placeholder="Rue, quartier..." required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ville</label>
+                    <input type="text" name="city" class="form-control" placeholder="Berkane, Oujda..." required>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-3">Mode de paiement</h5>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input payment-radio" type="radio" name="paymentMethod" id="cod" value="COD" checked>
+                    <label class="form-check-label" for="cod">
+                        <i class="fa-solid fa-money-bill-wave me-1"></i> Paiement à la livraison (Cash on Delivery)
+                    </label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input payment-radio" type="radio" name="paymentMethod" id="card" value="CARD">
+                    <label class="form-check-label" for="card">
+                        <i class="fa-solid fa-credit-card me-1"></i> Carte bancaire
+                    </label>
+                </div>
+
+                <div id="cardFields" class="d-none border-top pt-3">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Numéro de carte</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="invalid-feedback">Numéro de carte invalide (16 chiffres requis).</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-semibold">Date d'expiration</label>
+                            <input type="text" id="cardExpiry" class="form-control" placeholder="MM/AA" maxlength="5">
+                            <div class="invalid-feedback">Format attendu : MM/AA.</div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-semibold">CVV</label>
+                            <input type="text" id="cardCvv" class="form-control" placeholder="123" maxlength="3">
+                            <div class="invalid-feedback">3 chiffres requis.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Nom sur la carte</label>
+                        <input type="text" id="cardHolder" class="form-control" placeholder="ZAKARIA EL MOUDEN">
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                        <i class="fa-solid fa-lock"></i> Paiement simulé à des fins de démonstration — aucune donnée bancaire réelle n'est traitée ou stockée.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-3">Résumé de la commande</h5>
+
+                {% for item in items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">{{ item.product.name|slice(0, 25) }}... x{{ item.quantity }}</span>
+                        <span>{{ item.lineTotal|number_format(2, '.') }} DH</span>
+                    </div>
+                {% endfor %}
+
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Sous-total</span>
+                    <span>{{ subtotal|number_format(2, '.') }} DH</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Livraison</span>
+                    <span>{{ shippingCost|number_format(2, '.') }} DH</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+                    <span>Total</span>
+                    <span class="text-primary">{{ total|number_format(2, '.') }} DH</span>
+                </div>
+
+                <button type="submit" class="btn btn-shop btn-lg w-100">Confirmer la commande</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    const codRadio = document.getElementById('cod');
+    const cardRadio = document.getElementById('card');
+    const cardFields = document.getElementById('cardFields');
+    const cardNumber = document.getElementById('cardNumber');
+    const cardExpiry = document.getElementById('cardExpiry');
+    const cardCvv = document.getElementById('cardCvv');
+    const checkoutForm = document.querySelector('form[action="{{ path('app_checkout_submit') }}"]');
+
+    function toggleCardFields() {
+        cardFields.classList.toggle('d-none', !cardRadio.checked);
+    }
+
+    codRadio.addEventListener('change', toggleCardFields);
+    cardRadio.addEventListener('change', toggleCardFields);
+
+    // Formatage automatique du numéro de carte (espaces tous les 4 chiffres)
+    cardNumber.addEventListener('input', function () {
+        let value = this.value.replace(/\D/g, '').slice(0, 16);
+        this.value = value.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    // Formatage automatique MM/AA
+    cardExpiry.addEventListener('input', function () {
+        let value = this.value.replace(/\D/g, '').slice(0, 4);
+        if (value.length >= 3) {
+            value = value.slice(0, 2) + '/' + value.slice(2);
+        }
+        this.value = value;
+    });
+
+    cardCvv.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 3);
+    });
+
+    // Validation avant soumission
+    checkoutForm.addEventListener('submit', function (e) {
+        if (!cardRadio.checked) {
+            return; // Cash on Delivery, pas de validation carte nécessaire
+        }
+
+        let valid = true;
+
+        const rawNumber = cardNumber.value.replace(/\s/g, '');
+        if (rawNumber.length !== 16) {
+            cardNumber.classList.add('is-invalid');
+            valid = false;
+        } else {
+            cardNumber.classList.remove('is-invalid');
+        }
+
+        if (!/^\d{2}\/\d{2}$/.test(cardExpiry.value)) {
+            cardExpiry.classList.add('is-invalid');
+            valid = false;
+        } else {
+            cardExpiry.classList.remove('is-invalid');
+        }
+
+        if (cardCvv.value.length !== 3) {
+            cardCvv.classList.add('is-invalid');
+            valid = false;
+        } else {
+            cardCvv.classList.remove('is-invalid');
+        }
+
+        if (!valid) {
+            e.preventDefault();
+        }
+    });
+</script>
 {% endblock %}

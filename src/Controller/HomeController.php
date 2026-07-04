@@ -18,19 +18,42 @@ class HomeController extends AbstractController
         CategoryRepository $categoryRepository
     ): Response {
         $categoryId = $request->query->get('category');
+        $search = trim((string) $request->query->get('q', ''));
+        $sort = $request->query->get('sort', '');
+
+        $qb = $productRepository->createQueryBuilder('p');
 
         if ($categoryId) {
-            $products = $productRepository->findBy(['category' => $categoryId]);
-        } else {
-            $products = $productRepository->findAll();
+            $qb->andWhere('p.category = :category')
+               ->setParameter('category', $categoryId);
         }
 
+        if ($search !== '') {
+            $qb->andWhere('p.name LIKE :search')
+               ->setParameter('search', '%' . $search . '%');
+        }
+
+        switch ($sort) {
+            case 'price_asc':
+                $qb->orderBy('p.price', 'ASC');
+                break;
+            case 'price_desc':
+                $qb->orderBy('p.price', 'DESC');
+                break;
+            case 'newest':
+                $qb->orderBy('p.id', 'DESC');
+                break;
+        }
+
+        $products = $qb->getQuery()->getResult();
         $categories = $categoryRepository->findAll();
 
         return $this->render('home/index.html.twig', [
             'products' => $products,
             'categories' => $categories,
             'currentCategory' => $categoryId,
+            'search' => $search,
+            'sort' => $sort,
         ]);
     }
 }

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Favoris - ShopAddiction{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-4">❤️ Mes Favoris</h2>
+
+{% if products|length == 0 %}
+    <p class="text-muted text-center py-5">Aucun produit en favoris pour le moment.</p>
+{% else %}
+    <div class="row g-3">
+        {% for product in products %}
+            <div class="col-6 col-md-3">
+                <div class="card card-product h-100">
+                    <a href="{{ path('app_product_show', {id: product.id}) }}" class="text-decoration-none text-dark">
+                        <img src="{{ product.image ? asset('uploads/products/' ~ product.image) : 'https://via.placeholder.com/300x300?text=No+Image' }}"
+                             class="card-img-top" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0;" alt="{{ product.name }}">
+                        <div class="card-body p-2">
+                            <p class="mb-1 small fw-semibold">{{ product.name }}</p>
+                            <span class="fw-bold text-primary">{{ product.price|number_format(2, '.') }} DH</span>
+                        </div>
+                    </a>
+                    <div class="card-body pt-0">
+                        <form method="post" action="{{ path('app_wishlist_toggle', {id: product.id}) }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                <i class="fa-solid fa-heart-crack"></i> Retirer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

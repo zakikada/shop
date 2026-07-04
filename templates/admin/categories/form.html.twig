@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editMode ? 'Modifier' : 'Ajouter' }} une catégorie{% endblock %}
+
+{% block body %}
+<a href="{{ path('admin_categories') }}" class="text-decoration-none mb-3 d-inline-block">
+    <i class="fa-solid fa-arrow-left"></i> Retour
+</a>
+
+<h2 class="fw-bold mb-4">{{ editMode ? 'Modifier la catégorie' : 'Ajouter une catégorie' }}</h2>
+
+<div class="card border-0 shadow-sm p-4" style="max-width: 500px;">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Nom de la catégorie</label>
+            <input type="text" name="name" class="form-control" value="{{ editMode ? category.name : '' }}" placeholder="Ex: Livres" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Icône (Font Awesome, sans "fa-")</label>
+            <input type="text" name="icon" class="form-control" value="{{ editMode ? category.icon : '' }}" placeholder="Ex: book, gem, phone, tshirt">
+            <small class="text-muted">Voir la liste des icônes sur <a href="https://fontawesome.com/search?o=r&m=free" target="_blank">fontawesome.com</a></small>
+        </div>
+
+        <button type="submit" class="btn btn-shop btn-lg w-100">
+            {{ editMode ? 'Enregistrer' : 'Créer la catégorie' }}
+        </button>
+    </form>
+</div>
+{% endblock %}
